@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💨 טיני טוטס™ — TinyToots™</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&family=Caveat:wght@700&family=Heebo:wght@400;500;700;800;900&family=Rubik+Bubbles&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --poop-brown: #8B6914;
+    --gas-green: #7FDD4F;
+    --stink-yellow: #F5E642;
+    --diaper-white: #FFF8F0;
+    --cloud-green: #C8F7B0;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Heebo’, sans-serif;
+background: var(–diaper-white);
+color: #3a2e1a;
+overflow-x: hidden;
+cursor: url(“data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='28' font-size='28'>💨</text></svg>”) 4 4, auto;
+}
+
+body.lang-he { direction: rtl; }
+body.lang-en { direction: ltr; }
+body.lang-he .en { display: none !important; }
+body.lang-en .he { display: none !important; }
+body.lang-en * { font-family: ‘Fredoka’, sans-serif; }
+body.lang-en h1, body.lang-en .section-title, body.lang-en .cta-btn,
+body.lang-en .step-number, body.lang-en .price-burst, body.lang-en .qty-display,
+body.lang-en .order-price, body.lang-en .fart-counter .count-num,
+body.lang-en .footer-logo, body.lang-en .popup h2,
+body.lang-en .step h3 .en, body.lang-en .popup-close-en-label {
+font-family: ‘Bangers’, cursive !important;
+}
+
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background:
+repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(127, 221, 79, 0.04) 60px, rgba(127, 221, 79, 0.04) 62px),
+repeating-linear-gradient(-45deg, transparent, transparent 80px, rgba(245, 230, 66, 0.04) 80px, rgba(245, 230, 66, 0.04) 82px);
+pointer-events: none;
+z-index: 0;
+}
+
+/* LANG TOGGLE */
+.lang-toggle {
+position: fixed;
+top: 1.2rem;
+z-index: 100;
+display: flex;
+background: white;
+border-radius: 50px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+overflow: hidden;
+border: 2.5px solid var(–gas-green);
+}
+body.lang-he .lang-toggle { left: 1.2rem; }
+body.lang-en .lang-toggle { right: 1.2rem; }
+
+.lang-btn {
+padding: 0.55rem 1.2rem;
+border: none;
+background: transparent;
+font-family: ‘Heebo’, sans-serif;
+font-weight: 700;
+font-size: 0.9rem;
+cursor: pointer;
+transition: all 0.3s;
+color: #7a6a4a;
+}
+.lang-btn.active { background: var(–gas-green); color: white; }
+.lang-btn:hover:not(.active) { background: rgba(127, 221, 79, 0.15); }
+
+/* FLOATING STINK CLOUDS */
+.stink-cloud {
+position: fixed;
+font-size: 2rem;
+opacity: 0.12;
+animation: float-up 12s infinite linear;
+pointer-events: none;
+z-index: 0;
+}
+.stink-cloud:nth-child(1) { left: 5%; animation-delay: 0s; font-size: 3rem; }
+.stink-cloud:nth-child(2) { left: 15%; animation-delay: 2s; }
+.stink-cloud:nth-child(3) { left: 30%; animation-delay: 4s; font-size: 2.5rem; }
+.stink-cloud:nth-child(4) { left: 50%; animation-delay: 1s; }
+.stink-cloud:nth-child(5) { left: 65%; animation-delay: 3s; font-size: 3.5rem; }
+.stink-cloud:nth-child(6) { left: 80%; animation-delay: 5s; }
+.stink-cloud:nth-child(7) { left: 92%; animation-delay: 2.5s; font-size: 2.8rem; }
+
+@keyframes float-up {
+0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+10% { opacity: 0.12; }
+90% { opacity: 0.12; }
+100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* MARQUEE BANNER */
+.top-banner {
+background: var(–poop-brown);
+color: var(–stink-yellow);
+padding: 0.5rem 0;
+overflow: hidden;
+white-space: nowrap;
+position: relative;
+z-index: 2;
+}
+.top-banner .marquee {
+display: inline-block;
+animation: scroll-marquee 20s linear infinite;
+font-weight: 700;
+font-size: 0.85rem;
+letter-spacing: 1px;
+}
+@keyframes scroll-marquee {
+0% { transform: translateX(100vw); }
+100% { transform: translateX(-100%); }
+}
+
+/* HERO */
+.hero {
+position: relative;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 2rem;
+background:
+radial-gradient(ellipse at 20% 80%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+radial-gradient(ellipse at 80% 20%, rgba(200, 247, 176, 0.4) 0%, transparent 50%),
+radial-gradient(ellipse at 50% 50%, rgba(245, 230, 66, 0.15) 0%, transparent 60%),
+var(–diaper-white);
+z-index: 1;
+}
+
+.trust-badges {
+display: flex;
+gap: 1.5rem;
+flex-wrap: wrap;
+justify-content: center;
+margin-bottom: 2rem;
+}
+.trust-badge {
+background: rgba(127, 221, 79, 0.12);
+border: 1.5px solid rgba(127, 221, 79, 0.3);
+border-radius: 50px;
+padding: 0.35rem 1rem;
+font-size: 0.75rem;
+font-weight: 700;
+color: #4a7a20;
+display: flex;
+align-items: center;
+gap: 0.4rem;
+}
+
+.hero h1 {
+font-size: clamp(3rem, 8vw, 7rem);
+line-height: 1.1;
+color: var(–poop-brown);
+text-shadow: 3px 3px 0 var(–stink-yellow), 6px 6px 0 rgba(0,0,0,0.08);
+margin-bottom: 0.5rem;
+}
+body.lang-he .hero h1 { font-family: ‘Rubik Bubbles’, cursive; }
+body.lang-en .hero h1 { font-family: ‘Bangers’, cursive; }
+
+.hero h1 .emoji-spin {
+display: inline-block;
+animation: spin-emoji 3s infinite ease-in-out;
+}
+@keyframes spin-emoji { 0%, 100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.1); } }
+
+.hero .subtitle {
+font-weight: 800;
+font-size: clamp(1.2rem, 3vw, 2rem);
+color: #6b5a3a;
+margin-bottom: 2rem;
+}
+body.lang-en .hero .subtitle { font-family: ‘Caveat’, cursive !important; font-size: clamp(1.3rem, 3vw, 2.2rem); }
+
+.hero .tagline {
+font-size: 1.05rem;
+color: #8a7a5a;
+max-width: 580px;
+line-height: 1.8;
+margin-bottom: 2.5rem;
+}
+
+.cta-btn {
+display: inline-block;
+background: linear-gradient(135deg, var(–gas-green), #5CBF2A);
+color: white;
+font-weight: 800;
+font-size: 1.5rem;
+padding: 1rem 2.5rem;
+border: none;
+border-radius: 60px;
+cursor: pointer;
+text-decoration: none;
+box-shadow: 0 6px 25px rgba(127, 221, 79, 0.4), inset 0 -3px 0 rgba(0,0,0,0.15);
+transition: all 0.3s;
+position: relative;
+overflow: hidden;
+}
+body.lang-en .cta-btn { letter-spacing: 2px; }
+.cta-btn:hover {
+transform: translateY(-3px) scale(1.03);
+box-shadow: 0 10px 35px rgba(127, 221, 79, 0.5), inset 0 -3px 0 rgba(0,0,0,0.15);
+}
+
+.price-burst {
+position: absolute;
+top: -18px;
+background: var(–stink-yellow);
+color: var(–poop-brown);
+font-family: ‘Bangers’, cursive;
+font-size: 0.85rem;
+width: 68px;
+height: 68px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+animation: wobble 2s infinite ease-in-out;
+line-height: 1.1;
+direction: ltr;
+}
+body.lang-he .price-burst { left: -18px; }
+body.lang-en .price-burst { right: -18px; }
+.price-burst small { font-size: 0.6rem; }
+
+@keyframes wobble { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(5deg); } }
+
+.scroll-hint {
+position: absolute;
+bottom: 2rem;
+font-size: 2rem;
+animation: bounce-down 1.5s infinite;
+opacity: 0.5;
+}
+@keyframes bounce-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
+
+.fart-counter {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 1rem;
+margin: 2rem auto;
+padding: 1.2rem 2rem;
+background: rgba(127, 221, 79, 0.1);
+border: 2px dashed var(–gas-green);
+border-radius: 20px;
+max-width: 500px;
+flex-wrap: wrap;
+}
+.fart-counter .count-num {
+font-family: ‘Bangers’, cursive;
+font-size: 2.5rem;
+color: var(–gas-green);
+direction: ltr;
+}
+.fart-counter .count-label { font-size: 0.9rem; color: #5a8a30; text-align: center; }
+
+/* SECTIONS */
+section { position: relative; z-index: 1; padding: 5rem 2rem; }
+
+.section-title {
+font-size: clamp(2rem, 5vw, 3.2rem);
+color: var(–poop-brown);
+text-align: center;
+margin-bottom: 3rem;
+text-shadow: 2px 2px 0 var(–stink-yellow);
+}
+body.lang-he .section-title { font-family: ‘Rubik Bubbles’, cursive; }
+body.lang-en .section-title { font-family: ‘Bangers’, cursive; letter-spacing: 2px; }
+
+/* HOW IT WORKS */
+.how-it-works { background: linear-gradient(180deg, var(–diaper-white) 0%, #f0fce6 100%); }
+
+.steps {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 2rem;
+max-width: 1000px;
+margin: 0 auto;
+}
+
+.step {
+background: white;
+border-radius: 24px;
+padding: 2.5rem 1.5rem;
+text-align: center;
+box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+border: 3px solid transparent;
+transition: all 0.3s;
+position: relative;
+}
+.step:hover {
+transform: translateY(-8px) rotate(-1deg);
+border-color: var(–gas-green);
+box-shadow: 0 15px 40px rgba(127, 221, 79, 0.15);
+}
+
+.step-number {
+position: absolute;
+top: -18px;
+left: 50%;
+transform: translateX(-50%);
+background: var(–gas-green);
+color: white;
+font-family: ‘Bangers’, cursive;
+font-size: 1.4rem;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.step .icon { font-size: 4rem; margin-bottom: 1rem; display: block; }
+.step h3 { font-weight: 800; font-size: 1.2rem; color: var(–poop-brown); margin-bottom: 0.5rem; }
+body.lang-en .step h3 { font-family: ‘Bangers’, cursive !important; letter-spacing: 1px; font-size: 1.3rem; }
+.step p { font-size: 0.93rem; color: #7a6a4a; line-height: 1.6; }
+
+/* SATISFACTION GUARANTEE */
+.guarantee-bar {
+text-align: center;
+padding: 2.5rem 2rem;
+background: linear-gradient(135deg, #f0fce6, #fef9e7);
+border-top: 3px dashed var(–gas-green);
+border-bottom: 3px dashed var(–gas-green);
+position: relative;
+z-index: 1;
+}
+.guarantee-bar .guarantee-icon { font-size: 3.5rem; margin-bottom: 0.5rem; }
+.guarantee-bar h3 {
+font-weight: 800;
+font-size: 1.3rem;
+color: var(–poop-brown);
+margin-bottom: 0.5rem;
+}
+body.lang-he .guarantee-bar h3 { font-family: ‘Rubik Bubbles’, cursive; }
+body.lang-en .guarantee-bar h3 { font-family: ‘Bangers’, cursive; letter-spacing: 1px; }
+.guarantee-bar p {
+font-size: 0.95rem;
+color: #7a6a4a;
+max-width: 550px;
+margin: 0 auto;
+line-height: 1.6;
+}
+
+/* KIT */
+.kit-section {
+background: radial-gradient(ellipse at 30% 50%, rgba(245, 230, 66, 0.1) 0%, transparent 50%), var(–diaper-white);
+}
+
+.kit-box {
+max-width: 720px;
+margin: 0 auto;
+background: white;
+border-radius: 30px;
+padding: 3rem;
+box-shadow: 0 20px 60px rgba(139, 105, 20, 0.1), 0 0 0 4px var(–stink-yellow), 0 0 0 8px rgba(245, 230, 66, 0.3);
+position: relative;
+}
+.kit-box::before {
+content: ‘📦’;
+position: absolute;
+top: -30px;
+left: 50%;
+transform: translateX(-50%);
+font-size: 3.5rem;
+}
+
+.kit-item {
+display: flex;
+align-items: flex-start;
+gap: 1.2rem;
+padding: 1.2rem 0;
+border-bottom: 2px dashed rgba(139, 105, 20, 0.1);
+}
+.kit-item:last-child { border-bottom: none; }
+.kit-item .item-emoji { font-size: 2.5rem; flex-shrink: 0; }
+.kit-item .item-name { font-weight: 800; color: var(–poop-brown); font-size: 1.02rem; }
+.kit-item .item-desc { font-size: 0.88rem; color: #8a7a5a; margin-top: 3px; line-height: 1.5; }
+
+/* TESTIMONIALS */
+.testimonials { background: linear-gradient(180deg, #f0fce6 0%, var(–diaper-white) 100%); }
+
+.testimonial-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 2rem;
+max-width: 950px;
+margin: 0 auto;
+}
+
+.testimonial {
+background: white;
+border-radius: 20px;
+padding: 2rem;
+box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+position: relative;
+transition: transform 0.3s;
+}
+.testimonial:hover { transform: rotate(-1deg) scale(1.02); }
+.testimonial::before {
+content: ‘”’;
+font-size: 5rem;
+color: var(–gas-green);
+opacity: 0.3;
+position: absolute;
+top: 5px;
+line-height: 1;
+}
+body.lang-he .testimonial::before { content: ‘״’; right: 15px; }
+body.lang-en .testimonial::before { content: ‘”’; left: 15px; }
+
+.testimonial p {
+font-style: italic;
+color: #6a5a3a;
+line-height: 1.7;
+margin-bottom: 1rem;
+position: relative;
+z-index: 1;
+}
+
+.stars { color: var(–stink-yellow); font-size: 1.2rem; margin-bottom: 0.5rem; }
+.testimonial .author { font-weight: 700; color: var(–poop-brown); font-size: 0.9rem; }
+.testimonial .verified {
+display: inline-block;
+background: var(–cloud-green);
+color: #3a7a10;
+font-size: 0.65rem;
+font-weight: 700;
+padding: 0.15rem 0.5rem;
+border-radius: 50px;
+margin-top: 0.3rem;
+}
+
+/* FAQ */
+.faq-section { max-width: 720px; margin: 0 auto; }
+
+.faq-item {
+background: white;
+border-radius: 16px;
+padding: 1.5rem 2rem;
+margin-bottom: 1rem;
+box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+transition: all 0.3s;
+}
+.faq-item:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+
+.faq-q {
+font-weight: 800;
+color: var(–poop-brown);
+font-size: 1.05rem;
+display: flex;
+align-items: center;
+gap: 0.8rem;
+}
+
+.faq-a {
+color: #7a6a4a;
+margin-top: 0.8rem;
+padding-top: 0.8rem;
+border-top: 2px dashed rgba(139, 105, 20, 0.1);
+line-height: 1.7;
+font-size: 0.95rem;
+}
+
+/* STATS BAR */
+.stats-bar {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 1.5rem;
+max-width: 800px;
+margin: 0 auto 3rem;
+text-align: center;
+}
+.stat-item .stat-num {
+font-family: ‘Bangers’, cursive;
+font-size: 2.2rem;
+color: var(–gas-green);
+direction: ltr;
+}
+.stat-item .stat-label {
+font-size: 0.85rem;
+color: #8a7a5a;
+font-weight: 600;
+}
+
+/* ORDER */
+.order-section { background: linear-gradient(180deg, var(–diaper-white), #fef9e7); padding-bottom: 3rem; }
+
+.order-box {
+max-width: 500px;
+margin: 0 auto;
+background: white;
+border-radius: 30px;
+padding: 3rem;
+box-shadow: 0 20px 60px rgba(139, 105, 20, 0.12);
+text-align: center;
+}
+
+.order-box .order-emoji { font-size: 4rem; margin-bottom: 1rem; }
+.order-box .order-price {
+font-family: ‘Bangers’, cursive;
+font-size: 3rem;
+color: var(–gas-green);
+margin-bottom: 0.5rem;
+direction: ltr;
+}
+.order-box .order-note { color: #8a7a5a; font-size: 0.88rem; margin-bottom: 2rem; }
+
+.form-row {
+display: flex;
+flex-direction: column;
+gap: 0.4rem;
+margin-bottom: 1rem;
+}
+body.lang-he .form-row { text-align: right; }
+body.lang-en .form-row { text-align: left; }
+
+.form-row label { font-weight: 700; font-size: 0.9rem; color: var(–poop-brown); }
+
+.form-row input, .form-row select {
+padding: 0.8rem 1.2rem;
+border-radius: 12px;
+border: 2px solid #e8dfc8;
+font-family: ‘Heebo’, ‘Fredoka’, sans-serif;
+font-size: 1rem;
+transition: border-color 0.3s;
+}
+.form-row input:focus, .form-row select:focus { outline: none; border-color: var(–gas-green); }
+
+.quantity-row {
+display: flex;
+align-items: center;
+gap: 1rem;
+justify-content: center;
+margin-bottom: 1.5rem;
+}
+
+.qty-btn {
+background: var(–cloud-green);
+border: none;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+font-size: 1.4rem;
+font-family: ‘Bangers’, cursive;
+cursor: pointer;
+transition: all 0.2s;
+color: #2a5a10;
+}
+.qty-btn:hover { background: var(–gas-green); color: white; }
+
+.qty-display {
+font-family: ‘Bangers’, cursive;
+font-size: 2rem;
+color: var(–poop-brown);
+min-width: 50px;
+text-align: center;
+}
+
+.order-btn {
+width: 100%;
+padding: 1rem;
+background: linear-gradient(135deg, var(–poop-brown), #6B4F10);
+color: var(–stink-yellow);
+font-weight: 800;
+font-size: 1.3rem;
+border: none;
+border-radius: 16px;
+cursor: pointer;
+transition: all 0.3s;
+box-shadow: 0 4px 15px rgba(139, 105, 20, 0.3);
+}
+body.lang-en .order-btn { font-family: ‘Bangers’, cursive !important; letter-spacing: 2px; font-size: 1.4rem; }
+.order-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(139, 105, 20, 0.4); }
+
+/* GUARANTEE SEAL in order */
+.order-guarantee {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.5rem;
+margin-top: 1.2rem;
+font-size: 0.78rem;
+color: #8a7a5a;
+font-weight: 600;
+}
+
+/* FOOTER */
+footer {
+text-align: center;
+padding: 3rem 2rem;
+background: var(–poop-brown);
+color: rgba(255,255,255,0.7);
+font-size: 0.85rem;
+position: relative;
+z-index: 1;
+}
+footer .footer-logo { font-size: 1.8rem; color: var(–stink-yellow); margin-bottom: 0.5rem; }
+body.lang-he footer .footer-logo { font-family: ‘Rubik Bubbles’, cursive; }
+body.lang-en footer .footer-logo { font-family: ‘Bangers’, cursive; }
+
+.disclaimer {
+max-width: 620px;
+margin: 1.5rem auto 0;
+padding: 1rem;
+background: rgba(255,255,255,0.08);
+border-radius: 12px;
+font-size: 0.75rem;
+line-height: 1.6;
+color: rgba(255,255,255,0.5);
+}
+
+/* POPUP */
+.popup-overlay {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.6);
+z-index: 1000;
+align-items: center;
+justify-content: center;
+padding: 2rem;
+}
+.popup-overlay.active { display: flex; }
+
+.popup {
+background: white;
+border-radius: 30px;
+padding: 3rem;
+max-width: 460px;
+text-align: center;
+position: relative;
+animation: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes pop-in { 0% { transform: scale(0.5) rotate(-5deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+
+.popup .popup-emoji { font-size: 5rem; margin-bottom: 1rem; }
+.popup h2 { font-size: 1.8rem; color: var(–poop-brown); margin-bottom: 0.5rem; }
+body.lang-he .popup h2 { font-family: ‘Rubik Bubbles’, cursive; }
+body.lang-en .popup h2 { font-family: ‘Bangers’, cursive; }
+.popup p { color: #7a6a4a; line-height: 1.7; margin-bottom: 1.5rem; }
+.popup-close {
+background: var(–gas-green);
+color: white;
+border: none;
+padding: 0.7rem 2rem;
+border-radius: 50px;
+font-family: ‘Heebo’, sans-serif;
+font-weight: 700;
+font-size: 1rem;
+cursor: pointer;
+transition: all 0.2s;
+}
+.popup-close:hover { background: #5CBF2A; transform: scale(1.05); }
+
+/* CONFETTI in popup */
+.confetti-container {
+position: absolute;
+inset: 0;
+pointer-events: none;
+overflow: hidden;
+border-radius: 30px;
+}
+.confetti {
+position: absolute;
+width: 10px;
+height: 10px;
+top: -10px;
+animation: confetti-fall 2s ease-in forwards;
+opacity: 0;
+}
+@keyframes confetti-fall {
+0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+100% { opacity: 0; transform: translateY(400px) rotate(720deg); }
+}
+
+@media (max-width: 600px) {
+.hero { padding: 2rem 1rem; }
+.kit-box, .order-box { padding: 2rem 1.5rem; }
+.steps { grid-template-columns: 1fr; }
+.lang-toggle { top: 0.6rem; }
+body.lang-he .lang-toggle { left: 0.6rem; }
+body.lang-en .lang-toggle { right: 0.6rem; }
+.trust-badges { gap: 0.5rem; }
+.stats-bar { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+
+</head>
+<body class="lang-he">
+
+<!-- Lang Toggle -->
+
+<div class="lang-toggle">
+  <button class="lang-btn active" id="btn-he" onclick="setLang('he')">עברית 🇮🇱</button>
+  <button class="lang-btn" id="btn-en" onclick="setLang('en')">English 🇺🇸</button>
+</div>
+
+<!-- Floating Stink Clouds -->
+
+<div class="stink-cloud">💨</div>
+<div class="stink-cloud">☁️</div>
+<div class="stink-cloud">💨</div>
+<div class="stink-cloud">💩</div>
+<div class="stink-cloud">💨</div>
+<div class="stink-cloud">☁️</div>
+<div class="stink-cloud">💨</div>
+
+<!-- SCROLLING BANNER -->
+
+<div class="top-banner">
+  <span class="marquee">
+    <span class="he">🚨 מבצע מיוחד! קנו 2 צנצנות פלוצים וקבלו את השלישית חינם! 🚨 משלוח מהיר לכל שגרירות העולם 🚨 מעל 12,000 פלוצים נשלחו החודש 🚨 "המוצר הכי חשוב מאז ההמצאת החיתול" — אף אחד, אף פעם 🚨</span>
+    <span class="en">🚨 SPECIAL OFFER! Buy 2 fart jars, get the 3rd FREE! 🚨 Express shipping to embassies worldwide 🚨 Over 12,000 farts deployed this month 🚨 "The most important product since the diaper" — No one, ever 🚨</span>
+  </span>
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="trust-badges">
+    <div class="trust-badge">
+      <span class="he">✅ מאושר ע"י אף גוף רשמי</span>
+      <span class="en">✅ Approved by No Official Body</span>
+    </div>
+    <div class="trust-badge">
+      <span class="he">🏆 מספר 1 בפלוצים דיפלומטיים</span>
+      <span class="en">🏆 #1 in Diplomatic Flatulence</span>
+    </div>
+    <div class="trust-badge">
+      <span class="he">⭐ 4.9/5 (מביקורות שהמצאנו)</span>
+      <span class="en">⭐ 4.9/5 (from reviews we made up)</span>
+    </div>
+  </div>
+
+  <h1>
+    <span class="emoji-spin">💨</span>
+    <span class="he">טיני טוטס™</span>
+    <span class="en">TinyToots™</span>
+  </h1>
+  <p class="subtitle">
+    <span class="he">ערכת הפלוצים הדיפלומטית הראשונה בעולם 🇮🇱</span>
+    <span class="en">The World's First Baby Fart Diplomacy Kit</span>
+  </p>
+  <p class="tagline">
+    <span class="he">נמאס לכם מאיראן? הגיע הזמן לתת להם להרגיש את זה — באף. שלחו את הפלוצים הכי עסיסיים של התינוק שלכם ישירות לשגרירויות איראניות ברחבי העולם. שיפתחו את החבילה ויקבלו הפתעה ריחנית ישירות מישראל. 🫡</span>
+    <span class="en">Tired of Iran? It's time to let them feel it — right in the nose. Send your baby's juiciest farts straight to Iranian embassies worldwide. Let them open the package and receive an aromatic surprise, direct from Israel. 🫡</span>
+  </p>
+
+  <div style="position: relative; display: inline-block;">
+    <a href="#order" class="cta-btn">
+      <span class="he">הזמינו ערכה עכשיו! 💨</span>
+      <span class="en">ORDER YOUR KIT NOW 💨</span>
+    </a>
+    <div class="price-burst">$29.99<small>₪109</small></div>
+  </div>
+
+  <div class="fart-counter">
+    <span class="count-num" id="counter">12,847</span>
+    <span class="count-label">
+      <span class="he">פלוצים נשלחו בדרך דיפלומטית (וסופרים)</span>
+      <span class="en">baby farts diplomatically delivered (and counting)</span>
+    </span>
+  </div>
+
+  <div class="scroll-hint">👇</div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="how-it-works">
+  <h2 class="section-title">
+    <span class="he">אז איך זה עובד? 🤔💨</span>
+    <span class="en">How It Works 🤔💨</span>
+  </h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <span class="icon">📦</span>
+      <h3>
+        <span class="he">מקבלים את הערכה</span>
+        <span class="en">Receive Your Kit</span>
+      </h3>
+      <p>
+        <span class="he">ערכת לכידת הפלוצים הדיפלומטית מגיעה עד הבית באריזה חומה דיסקרטית. השכנים לא יידעו שאתם לוחמים בחזית הריח.</span>
+        <span class="en">Your TinyToots™ Diplomatic Fart Capture Kit arrives at your door in discreet brown packaging. Your neighbors will never know you're fighting on the smell front.</span>
+      </p>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <span class="icon">👶</span>
+      <h3>
+        <span class="he">ממתינים לרגע הקסם</span>
+        <span class="en">Wait for the Magic Moment</span>
+      </h3>
+      <p>
+        <span class="he">מניחים את הצנצנת ליד התחת של התינוק וממתינים בסבלנות. טיפ מקצועי: אחרי ארוחת חומוס של אמא, זה עניין של דקות.</span>
+        <span class="en">Position the jar near the baby's rear end and wait patiently. Pro tip: after mom's hummus dinner, it's only a matter of minutes.</span>
+      </p>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <span class="icon">🫙</span>
+      <h3>
+        <span class="he">לוכדים ואוטמים</span>
+        <span class="en">Capture & Seal</span>
+      </h3>
+      <p>
+        <span class="he">ברגע שהתינוק מפליץ — סוגרים מהר את המכסה! טכנולוגיית StinkLock™ שומרת על טריות מלאה עד חודש. כן, טריות. של פלוצים. קראתם נכון.</span>
+        <span class="en">The moment the baby lets one rip — seal the lid fast! StinkLock™ technology keeps it fresh for up to a month. Yes, "fresh." You read that right.</span>
+      </p>
+    </div>
+    <div class="step">
+      <div class="step-number">4</div>
+      <span class="icon">📮</span>
+      <h3>
+        <span class="he">זורקים בדואר ושוכחים</span>
+        <span class="en">Drop at the Post Office & Forget</span>
+      </h3>
+      <p>
+        <span class="he">שמים את הצנצנת במעטפה, זורקים בדואר, וחוזרים הביתה עם תחושת סיפוק. אנחנו מטפלים בניתוב לשגרירות שבחרתם. הבולים עלינו!</span>
+        <span class="en">Pop the jar in the prepaid mailer, drop it at the post office, and walk home with a sense of accomplishment. We handle routing to your chosen embassy. Postage is on us!</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE BAR -->
+
+<div class="guarantee-bar">
+  <div class="guarantee-icon">🏅</div>
+  <h3>
+    <span class="he">אחריות 100% על הסירחון</span>
+    <span class="en">100% Stink Satisfaction Guarantee</span>
+  </h3>
+  <p>
+    <span class="he">אם הפלוץ של התינוק שלכם לא יגרום לפחות לאדם אחד בשגרירות לעקם את האף — נחזיר לכם את הכסף. (ממילא אין כסף כי הכל בדיחה, אבל העיקרון נשמר.)</span>
+    <span class="en">If your baby's fart doesn't make at least one embassy worker wrinkle their nose — full refund. (There's no money to refund because this is all a joke, but it's the principle that counts.)</span>
+  </p>
+</div>
+
+<!-- KIT CONTENTS -->
+
+<section class="kit-section">
+  <h2 class="section-title">
+    <span class="he">מה יש בערכה? 📦</span>
+    <span class="en">What's in the Kit? 📦</span>
+  </h2>
+  <div class="kit-box">
+    <div class="kit-item">
+      <span class="item-emoji">🫙</span>
+      <div>
+        <div class="item-name">
+          <span class="he">1x צנצנת לכידת פלוצים™ (חצי ליטר)</span>
+          <span class="en">1x Fart Capture Jar™ (16 oz)</span>
+        </div>
+        <div class="item-desc">
+          <span class="he">זכוכית רפואית עם אטימת StinkLock™. מחזיקה עד 3 פלוצים ברמת טריות מירבית. אם שמעתם את זה — הצנצנת לכדה את זה.</span>
+          <span class="en">Medical-grade glass with StinkLock™ seal. Holds up to 3 farts at maximum freshness. If you heard it — the jar caught it.</span>
+        </div>
+      </div>
+    </div>
+    <div class="kit-item">
+      <span class="item-emoji">🧤</span>
+      <div>
+        <div class="item-name">
+          <span class="he">1x זוג כפפות מבצעיות</span>
+          <span class="en">1x Pair of Tactical Gloves</span>
+        </div>
+        <div class="item-desc">
+          <span class="he">מבצע לכידת פלוץ דורש ציוד מקצועי. אין מקום לחובבנות כשמדובר בביטחון הריח של המדינה.</span>
+          <span class="en">A fart capture operation demands professional gear. There's no room for amateurs when national scent security is at stake.</span>
+        </div>
+      </div>
+    </div>
+    <div class="kit-item">
+      <span class="item-emoji">📋</span>
+      <div>
+        <div class="item-name">
+          <span class="he">1x תעודת מקוריות לפלוץ</span>
+          <span class="en">1x Fart Certificate of Authenticity</span>
+        </div>
+        <div class="item-desc">
+          <span class="he">מאשרת מקור, דירוג עוצמה (1–5 💩), שם התינוק, ומה הוא אכל לפני. מוסיפה נופך אישי לשגרירות המקבלת.</span>
+          <span class="en">Certifies origin, potency rating (1–5 💩), baby's name, and what they ate beforehand. Adds a personal touch for the receiving embassy.</span>
+        </div>
+      </div>
+    </div>
+    <div class="kit-item">
+      <span class="item-emoji">✉️</span>
+      <div>
+        <div class="item-name">
+          <span class="he">1x מעטפת משלוח דיפלומטית (בולים כלולים)</span>
+          <span class="en">1x Prepaid Diplomatic Shipping Mailer</span>
+        </div>
+        <div class="item-desc">
+          <span class="he">חסינת פתיחה, אטומה לריח (עד שפותחים, כמובן), וממוענת מראש. רק לזרוק בתיבה וללכת.</span>
+          <span class="en">Tamper-proof, odor-sealed (until opened, of course), and pre-addressed. Just drop in a mailbox and walk away.</span>
+        </div>
+      </div>
+    </div>
+    <div class="kit-item">
+      <span class="item-emoji">📖</span>
+      <div>
+        <div class="item-name">
+          <span class="he">1x מדריך "אומנות ההפלצה"</span>
+          <span class="en">1x "The Art of Fart" Manual</span>
+        </div>
+        <div class="item-desc">
+          <span class="he">טיפים מקצועיים על תזמון, מה להאכיל את התינוק לעוצמה מקסימלית (ספוילר: חומוס וביצים), ואתיקט פלוצים בינלאומי.</span>
+          <span class="en">Pro tips on timing, what to feed your baby for max potency (spoiler: hummus and eggs), and international flatulence etiquette.</span>
+        </div>
+      </div>
+    </div>
+    <div class="kit-item">
+      <span class="item-emoji">⭐</span>
+      <div>
+        <div class="item-name">
+          <span class="he">1x מדבקת "דיפלומט זוטר"</span>
+          <span class="en">1x "Junior Diplomat" Sticker</span>
+        </div>
+        <div class="item-desc">
+          <span class="he">שהתינוק ידביק על עצמו בגאווה. כתוב עליה: "עשיתי את שלי 💨🇮🇱". מתאים גם למקרר.</span>
+          <span class="en">For your baby to wear with pride. Reads: "I did my duty 💨🇮🇱". Also looks great on the fridge.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials">
+  <h2 class="section-title">
+    <span class="he">מה הלקוחות* אומרים 🌟</span>
+    <span class="en">What Our Customers* Say 🌟</span>
+  </h2>
+  <div class="testimonial-grid">
+    <div class="testimonial">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>
+        <span class="he">"הבת שלי בת 3 חודשים. שמתי אותה על דיאטת ברוקולי וחלב אם. לשגרירות באוטווה לא היה סיכוי. היא עושה את שלה למען העם."</span>
+        <span class="en">"My 3-month-old daughter is on a strict broccoli and breast milk diet. The embassy in Ottawa didn't stand a chance. She's doing her part for the nation."</span>
+      </p>
+      <div class="author">
+        <span class="he">— רונית מ., אמא גאה, רמת גן</span>
+        <span class="en">— Ronit M., Proud Mom, Ramat Gan</span>
+      </div>
+      <div class="verified">
+        <span class="he">✅ פלוץ מאומת</span>
+        <span class="en">✅ Verified Fart</span>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>
+        <span class="he">"פתחתי את הצנצנת אחרי שבוע רק לבדוק. הגבות שלי טסו. המשקפיים התערפלו. הזמנתי עוד 3 ערכות ישר."</span>
+        <span class="en">"I opened the jar after a week just to test it. My eyebrows flew off. My glasses fogged up. I immediately ordered 3 more kits."</span>
+      </p>
+      <div class="author">
+        <span class="he">— אורי ד., אבא טקטי, הרצליה</span>
+        <span class="en">— Uri D., Tactical Dad, Herzliya</span>
+      </div>
+      <div class="verified">
+        <span class="he">✅ פלוץ מאומת</span>
+        <span class="en">✅ Verified Fart</span>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>
+        <span class="he">"התאומים שלי מילאו שתי צנצנות בצהריים אחד. אנחנו מנהלים מבצע דו-חזיתי. גאה בילדים שלי. זו הגנה אמיתית."</span>
+        <span class="en">"My twins filled both jars in a single afternoon. We're running a two-front operation. So proud of my kids. This is real defense."</span>
+      </p>
+      <div class="author">
+        <span class="he">— שירה כ., אמא של כוחות מיוחדים, באר שבע</span>
+        <span class="en">— Shira K., Special Forces Mom, Be'er Sheva</span>
+      </div>
+      <div class="verified">
+        <span class="he">✅ פלוץ מאומת</span>
+        <span class="en">✅ Verified Fart</span>
+      </div>
+    </div>
+  </div>
+  <p style="text-align: center; color: #b0a080; font-size: 0.75rem; margin-top: 2rem; line-height: 1.5;">
+    <span class="he">*ברור שהמצאנו את כל הביקורות. ברור שזה אתר בדיחה. ברור שאף תינוק לא נפגע. ברור.</span>
+    <span class="en">*Obviously we made up all the reviews. Obviously this is a joke website. Obviously no babies were harmed. Obviously.</span>
+  </p>
+</section>
+
+<!-- STATS BAR -->
+
+<section style="padding-top: 2rem; padding-bottom: 2rem;">
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" id="stat1">12,847</div>
+      <div class="stat-label">
+        <span class="he">פלוצים נשלחו</span>
+        <span class="en">Farts Deployed</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">47</div>
+      <div class="stat-label">
+        <span class="he">שגרירויות שנפגעו</span>
+        <span class="en">Embassies Hit</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">
+        <span class="he">אחוז סירחון</span>
+        <span class="en">Stink Rate</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0</div>
+      <div class="stat-label">
+        <span class="he">תינוקות שסירבו לעזור</span>
+        <span class="en">Babies Who Refused</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section>
+  <h2 class="section-title">
+    <span class="he">שאלות ותשובות 🤷</span>
+    <span class="en">Frequently Asked Questions 🤷</span>
+  </h2>
+  <div class="faq-section">
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>💨</span>
+        <span class="he">רגע, זה רציני?</span>
+        <span class="en">Wait, is this real?</span>
+      </div>
+      <div class="faq-a">
+        <span class="he">לא. בשום פנים ואופן לא. זה אתר בדיחה. אנחנו לא מוכרים צנצנות פלוצים. אנחנו לא שולחים כלום לאף שגרירות. אל תשלחו כלום לאף שגרירות. ברצינות. אל.</span>
+        <span class="en">No. Absolutely not. This is a joke website. We don't sell fart jars. We don't ship anything to any embassy. Don't send anything to any embassy. Seriously. Don't.</span>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>👶</span>
+        <span class="he">באיזה גיל תינוק מפליץ הכי טוב?</span>
+        <span class="en">At what age do babies produce the best farts?</span>
+      </div>
+      <div class="faq-a">
+        <span class="he">לפי מחלקת המחקר שהמצאנו, תינוקות בגילאי 3–6 חודשים שרק עברו למוצקים מייצרים "וינטג' פרימיום" עם נימות של בטטה, חומוס, ומשבר קיומי של שלוש בלילה.</span>
+        <span class="en">According to our entirely fictional research department, babies aged 3–6 months who recently started solids produce "premium vintage" with notes of sweet potato, hummus, and 3 AM existential crisis.</span>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>🌍</span>
+        <span class="he">לאיזו שגרירות כדאי לשלוח?</span>
+        <span class="en">Which embassy should I target?</span>
+      </div>
+      <div class="faq-a">
+        <span class="he">יש לנו אלגוריתם שמתאים את פרופיל הפלוץ של התינוק שלכם לשגרירות הכי מתאימה. פקטורים: אקלים (חם = מסריח יותר בהגעה), זמן משלוח, וכמה פעמים הדיפלומט פותח חבילות בלי כפפות.</span>
+        <span class="en">Our algorithm matches your baby's fart profile to the ideal embassy. Factors include: climate (hotter = stinkier on arrival), shipping time, and how often the diplomat opens packages without gloves.</span>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>⚖️</span>
+        <span class="he">זה חוקי?</span>
+        <span class="en">Is this legal?</span>
+      </div>
+      <div class="faq-a">
+        <span class="he">שאלנו את הצוות המשפטי שלנו (גולדן רטריבר בשם שוקי) והוא נבח פעמיים, מה שפירשנו כ"אין תקדים משפטי לפלוצים דיפלומטיים, אז תעשו מה שבא לכם". שוקי ראש מבריק.</span>
+        <span class="en">We asked our legal team (a golden retriever named Judge Shuky) and he barked twice, which we interpreted as "there's no legal precedent for diplomatic flatulence, so do whatever you want." Shuky is a brilliant mind.</span>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>🫙</span>
+        <span class="he">כמה זמן הפלוץ נשאר טרי?</span>
+        <span class="en">How long does the fart stay fresh?</span>
+      </div>
+      <div class="faq-a">
+        <span class="he">טכנולוגיית StinkLock™ (שכמובן לא קיימת) שומרת על עוצמה מלאה עד 30 יום. אחרי זה הפלוץ מתיישן ונהיה עוד יותר הרסני, כמו גבינה צרפתית שנשכחה בשמש. בון אפטי.</span>
+        <span class="en">StinkLock™ technology (which obviously doesn't exist) preserves full potency for up to 30 days. After that, the fart ages and becomes even more devastating, like French cheese left in the sun. Bon appétit.</span>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>😤</span>
+        <span class="he">הילדה שלי מפחדת מהמצב. זה יעזור?</span>
+        <span class="en">My daughter is scared of the situation. Will this help?</span>
+      </div>
+      <div class="faq-a">
+        <span class="he">מחקרים (שהמצאנו) מראים שתינוקות שמרגישים שהם "תורמים למאמץ" צוחקים 47% יותר, ישנים טוב יותר, ומפליצים בגאווה לאומית. אין כמו תחושת שליחות, גם בגיל 6 חודשים.</span>
+        <span class="en">Studies (that we made up) show babies who feel they're "contributing to the effort" laugh 47% more, sleep better, and fart with national pride. Nothing like a sense of purpose, even at 6 months old.</span>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>🤝</span>
+        <span class="he">אפשר לשלוח גם פלוצים של מבוגרים?</span>
+        <span class="en">Can I send adult farts too?</span>
+      </div>
+      <div class="faq-a">
+        <span class="he">שאלה מצוינת. לא. פלוצים של מבוגרים נחשבים נשק להשמדה המונית לפי אמנות ז'נבה (המומצאות שלנו). רק פלוצים של תינוקות, שנחשבים "חמודים ומרושעים בו-זמנית", מאושרים לשימוש דיפלומטי.</span>
+        <span class="en">Great question. No. Adult farts are classified as weapons of mass destruction under the (made-up) Geneva Conventions. Only baby farts, classified as "simultaneously cute and evil," are approved for diplomatic use.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+
+<section class="order-section" id="order">
+  <h2 class="section-title">
+    <span class="he">הזמינו עכשיו 🛒</span>
+    <span class="en">Order Your Kit 🛒</span>
+  </h2>
+  <div class="order-box">
+    <div class="order-emoji">💨📦👶🇮🇱</div>
+    <div class="order-price">$29.99 / ₪109</div>
+    <div class="order-note">
+      <span class="he">משלוח דיפלומטי חינם! (לא באמת. כלום פה לא באמת. הבנתם כבר, נכון?)</span>
+      <span class="en">Free diplomatic shipping! (Not really. Nothing here is real. You get it by now, right?)</span>
+    </div>
+
+```
+<div class="form-row">
+  <label>
+    <span class="he">שם קוד לתינוק</span>
+    <span class="en">Baby's Codename</span>
+  </label>
+  <input type="text" id="codename-input">
+</div>
+
+<div class="form-row">
+  <label>
+    <span class="he">שגרירות יעד</span>
+    <span class="en">Target Embassy</span>
+  </label>
+  <select id="embassy-select"></select>
+</div>
+
+<div class="form-row">
+  <label>
+    <span class="he">רמת סירחון</span>
+    <span class="en">Stink Level</span>
+  </label>
+  <select id="stink-select"></select>
+</div>
+
+<label style="font-weight: 700; color: var(--poop-brown); font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">
+  <span class="he">כמות</span>
+  <span class="en">Quantity</span>
+</label>
+<div class="quantity-row">
+  <button class="qty-btn" onclick="changeQty(1)">+</button>
+  <span class="qty-display" id="qty">1</span>
+  <button class="qty-btn" onclick="changeQty(-1)">−</button>
+</div>
+
+<button class="order-btn" onclick="placeOrder()">
+  <span class="he">🚀 שגרו את הפלוצים! 🚀</span>
+  <span class="en">🚀 DEPLOY THE TOOTS! 🚀</span>
+</button>
+
+<div class="order-guarantee">
+  <span class="he">🔒 אחריות סירחון מלאה • 💳 כרטיסי אשראי מומצאים מתקבלים</span>
+  <span class="en">🔒 Full Stink Guarantee • 💳 Imaginary Credit Cards Accepted</span>
+</div>
+
+<p style="font-size: 0.72rem; color: #b0a080; margin-top: 1rem; line-height: 1.5;">
+  <span class="he">בלחיצה על הכפתור אתם מאשרים שהבנתם שזו בדיחה ושאף הזמנה לא תבוצע. באמת. רגועים.</span>
+  <span class="en">By clicking this button you confirm you understand this is a joke and no order will be placed. Really. Relax.</span>
+</p>
+```
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-logo">
+    <span class="he">💨 טיני טוטס™</span>
+    <span class="en">💨 TinyToots™</span>
+  </div>
+  <p>
+    <span class="he">© 2026 טיני טוטס™ — ממש ממש לא חברה אמיתית בע"מ</span>
+    <span class="en">© 2026 TinyToots™ — Absolutely Not A Real Company, Inc.</span>
+  </p>
+  <p style="margin-top: 0.3rem; font-size: 0.8rem;">
+    <span class="he">חברה בת של תינוקות נגד רשעים בע"מ (ת.נ.ר בע"מ)</span>
+    <span class="en">A subsidiary of Babies Against Villains, LLC (B.A.V.)</span>
+  </p>
+  <div class="disclaimer">
+    <span class="he">
+      <strong>הבהרה:</strong> זה אתר הומור סאטירי למטרות בידור בלבד. שום דבר כאן לא למכירה. אף פלוץ לא באמת נשלח. אף שגרירות לא הוטרדה. אל תשלחו כלום לשום שגרירות. אנחנו לא אחראים על התקפי צחוק, כאבי בטן (מצחוק), או בלבול דיפלומטי. 🕊️
+    </span>
+    <span class="en">
+      <strong>DISCLAIMER:</strong> This is a satirical humor website for entertainment only. Nothing here is for sale. No farts were actually shipped. No embassies were harassed. Don't send anything to any embassy. We are not responsible for laughing fits, stomach cramps (from laughing), or diplomatic confusion. 🕊️
+    </span>
+  </div>
+</footer>
+
+<!-- POPUP -->
+
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <div class="confetti-container" id="confetti-box"></div>
+    <div class="popup-emoji">🎉💨👶</div>
+    <h2>
+      <span class="he">ההזמנה "בוצעה"!</span>
+      <span class="en">Order "Placed"!</span>
+    </h2>
+    <p>
+      <span class="he">סתאאאם! 😂 זה אתר בדיחה, זוכרים? אף פלוץ לא נלכד, אף שגרירות לא הופצצה, ואף תינוק לא גויס לשירות דיפלומטי.<br><br>אבל יאללה, בואו נהיה כנים — הפלוצים של הילד/ה שלכם באמת ברמה בינלאומית. גאווה ישראלית. 🫡</span>
+      <span class="en">Psyyyych! 😂 This is a joke website, remember? No farts were captured, no embassies were bombed (aromatically), and no babies were enlisted for diplomatic service.<br><br>But let's be honest — your kid's farts really are world-class. National pride right there. 🫡</span>
+    </p>
+    <button class="popup-close" onclick="closePopup()">
+      <span class="he">סבבה, עדיין מצחיק 😂</span>
+      <span class="en popup-close-en-label">Got it, still hilarious 😂</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const formData = {
+    he: {
+      codenamePlaceholder: 'למשל: סוכנת סמרדינה, מפקד הפלוץ, הגנרל חיתולי',
+      embassies: [
+        '🏛️ בחרו שגרירות...',
+        '🇬🇧 לונדון, בריטניה',
+        '🇫🇷 פריז, צרפת',
+        '🇩🇪 ברלין, גרמניה',
+        '🇯🇵 טוקיו, יפן',
+        '🇧🇷 ברזיליה, ברזיל',
+        '🇦🇺 קנברה, אוסטרליה',
+        '🇨🇦 אוטווה, קנדה',
+        '🇮🇳 ניו דלהי, הודו',
+        '🇹🇷 אנקרה, טורקיה',
+        '🇲🇽 מקסיקו סיטי, מקסיקו',
+        '🌍 תפתיעו אותי! (שגרירות רנדומלית)'
+      ],
+      stinkLevels: [
+        '💨 פלוץ סטנדרטי (אי-נוחות קלה)',
+        '💨💨 פלוץ כפול (מחאה בינונית)',
+        '💨💨💨 פלוץ ברמת נשק (תקרית דיפלומטית מלאה)',
+        '💀 מצב אדום — רק לתאומים (סיכון גבוה)'
+      ]
+    },
+    en: {
+      codenamePlaceholder: 'e.g. Agent Stinky, The Toot Commander, General Diaper',
+      embassies: [
+        '🏛️ Select an embassy...',
+        '🇬🇧 London, UK',
+        '🇫🇷 Paris, France',
+        '🇩🇪 Berlin, Germany',
+        '🇯🇵 Tokyo, Japan',
+        '🇧🇷 Brasília, Brazil',
+        '🇦🇺 Canberra, Australia',
+        '🇨🇦 Ottawa, Canada',
+        '🇮🇳 New Delhi, India',
+        '🇹🇷 Ankara, Turkey',
+        '🇲🇽 Mexico City, Mexico',
+        '🌍 Surprise Me! (Random Embassy)'
+      ],
+      stinkLevels: [
+        '💨 Standard Toot (mild discomfort)',
+        '💨💨 Double Blast (moderate protest)',
+        '💨💨💨 Weapons-Grade (full diplomatic incident)',
+        '💀 Code Red — twins only (high risk)'
+      ]
+    }
+  };
+
+  let currentLang = 'he';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.body.className = 'lang-' + lang;
+    document.getElementById('btn-he').classList.toggle('active', lang === 'he');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang;
+
+    const data = formData[lang];
+    document.getElementById('codename-input').placeholder = data.codenamePlaceholder;
+
+    const embassySelect = document.getElementById('embassy-select');
+    embassySelect.innerHTML = '';
+    data.embassies.forEach(e => {
+      const opt = document.createElement('option');
+      opt.textContent = e;
+      embassySelect.appendChild(opt);
+    });
+
+    const stinkSelect = document.getElementById('stink-select');
+    stinkSelect.innerHTML = '';
+    data.stinkLevels.forEach(s => {
+      const opt = document.createElement('option');
+      opt.textContent = s;
+      stinkSelect.appendChild(opt);
+    });
+  }
+
+  setLang('he');
+
+  let qty = 1;
+  function changeQty(delta) {
+    qty = Math.max(1, Math.min(99, qty + delta));
+    document.getElementById('qty').textContent = qty;
+  }
+
+  function spawnConfetti() {
+    const box = document.getElementById('confetti-box');
+    box.innerHTML = '';
+    const colors = ['#7FDD4F', '#F5E642', '#FFB6C1', '#87CEEB', '#8B6914', '#ff6b6b'];
+    const emojis = ['💨', '💩', '👶', '🇮🇱', '⭐', '🎉'];
+    for (let i = 0; i < 30; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      el.style.left = Math.random() * 100 + '%';
+      el.style.animationDelay = Math.random() * 0.8 + 's';
+      el.style.animationDuration = (1.5 + Math.random()) + 's';
+      if (Math.random() > 0.5) {
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.fontSize = '1.2rem';
+        el.style.width = 'auto';
+        el.style.height = 'auto';
+      } else {
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        el.style.width = (6 + Math.random() * 8) + 'px';
+        el.style.height = (6 + Math.random() * 8) + 'px';
+      }
+      box.appendChild(el);
+    }
+  }
+
+  function placeOrder() {
+    document.getElementById('popup').classList.add('active');
+    spawnConfetti();
+  }
+  function closePopup() {
+    document.getElementById('popup').classList.remove('active');
+  }
+
+  let count = 12847;
+  function incrementCounter() {
+    count += Math.floor(Math.random() * 3) + 1;
+    const formatted = count.toLocaleString();
+    document.getElementById('counter').textContent = formatted;
+    document.getElementById('stat1').textContent = formatted;
+  }
+  setInterval(incrementCounter, 3000);
+
+  document.getElementById('popup').addEventListener('click', function(e) {
+    if (e.target === this) closePopup();
+  });
+</script>
+
+</body>
+</html>
